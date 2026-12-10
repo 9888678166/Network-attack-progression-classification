@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results & Report | NAPC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('show')"><i class="fas fa-bars"></i></button>
+    <nav class="sidebar">
+        <div class="sidebar-logo"><h4><i class="fas fa-shield-halved"></i> NAPC</h4><small>SIH26153 &bull; INT395</small></div>
+        <ul class="sidebar-nav">
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/dataset"><i class="fas fa-database"></i> Dataset Explorer</a></li>
+            <li><a href="/preprocessing"><i class="fas fa-cogs"></i> Preprocessing</a></li>
+            <li><a href="/training"><i class="fas fa-brain"></i> Model Training</a></li>
+            <li><a href="/evaluation"><i class="fas fa-chart-bar"></i> Evaluation</a></li>
+            <li><a href="/explainability"><i class="fas fa-lightbulb"></i> Explainability</a></li>
+            <li><a href="/progression"><i class="fas fa-timeline"></i> Risk &amp; Progression</a></li>
+            <li><a href="/dashboard"><i class="fas fa-shield-halved"></i> SOC Dashboard</a></li>
+            <li><a href="/results" class="active"><i class="fas fa-file-alt"></i> Results &amp; Report</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <h1 class="page-title"><i class="fas fa-file-alt text-cyan"></i> Results & Report</h1>
+        <p class="page-subtitle">Complete analysis report with downloadable artifacts</p>
+
+        <!-- Empty State -->
+        <div id="results-empty" class="hidden">
+            <div class="card text-center py-5">
+                <i class="fas fa-file-alt" style="font-size:4rem;color:var(--text-muted);margin-bottom:1rem"></i>
+                <h4>No Results Available</h4>
+                <p class="text-muted-custom">Complete the analysis pipeline first to generate results.</p>
+            </div>
+        </div>
+
+        <!-- Results Content -->
+        <div id="results-content" class="hidden">
+            <!-- Report Header -->
+            <div class="card mb-4 text-center">
+                <h3 class="gradient-text">Network Attack Progression Classification</h3>
+                <div class="d-flex justify-content-center gap-2 mt-2">
+                    <span class="badge-sih">SIH26153</span>
+                    <span class="badge-custom badge-info">INT395: Supervised Learning</span>
+                </div>
+            </div>
+
+            <!-- Dataset Summary -->
+            <div class="card mb-4">
+                <div class="card-header-custom"><h5><i class="fas fa-database text-cyan"></i> Dataset Summary</h5></div>
+                <div id="report-dataset"></div>
+            </div>
+
+            <!-- Preprocessing Summary -->
+            <div class="card mb-4">
+                <div class="card-header-custom"><h5><i class="fas fa-cogs text-cyan"></i> Preprocessing Summary</h5></div>
+                <div id="report-preprocessing"></div>
+            </div>
+
+            <!-- Best Model -->
+            <div class="card mb-4 best-model-card">
+                <div class="card-header-custom"><h5><i class="fas fa-trophy text-amber"></i> Best Model</h5></div>
+                <div id="report-best-model"></div>
+            </div>
+
+            <!-- Model Comparison -->
+            <div class="card mb-4">
+                <div class="card-header-custom"><h5><i class="fas fa-table text-cyan"></i> All Models Comparison</h5></div>
+                <div id="report-models-table"></div>
+            </div>
+
+            <!-- Limitations -->
+            <div class="card mb-4">
+                <div class="card-header-custom"><h5><i class="fas fa-exclamation-triangle text-amber"></i> Limitations</h5></div>
+                <div id="report-limitations"></div>
+            </div>
+
+            <!-- Ethical Considerations -->
+            <div class="card mb-4">
+                <div class="card-header-custom"><h5><i class="fas fa-balance-scale text-cyan"></i> Ethical Considerations</h5></div>
+                <div id="report-ethical-considerations"></div>
+            </div>
+
+            <!-- Future Improvements -->
+            <div class="card mb-4">
+                <div class="card-header-custom"><h5><i class="fas fa-lightbulb text-cyan"></i> Future Improvements</h5></div>
+                <div id="report-future-improvements"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Downloads -->
+            <h4 class="section-title"><i class="fas fa-download"></i> Download Artifacts</h4>
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card download-card pdf" onclick="downloadFile('report')">
+                        <i class="fas fa-file-pdf"></i>
+                        <h6>PDF Report</h6>
+                        <p class="text-muted-custom" style="font-size:0.8rem">Complete analysis report</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card download-card csv" onclick="downloadFile('dataset')">
+                        <i class="fas fa-file-csv"></i>
+                        <h6>Processed Dataset</h6>
+                        <p class="text-muted-custom" style="font-size:0.8rem">Cleaned CSV data</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card download-card model" onclick="downloadFile('model')">
+                        <i class="fas fa-brain"></i>
+                        <h6>Trained Model</h6>
+                        <p class="text-muted-custom" style="font-size:0.8rem">Best model (joblib)</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card download-card alerts" onclick="downloadFile('alerts')">
+                        <i class="fas fa-bell"></i>
+                        <h6>Alerts CSV</h6>
+                        <p class="text-muted-custom" style="font-size:0.8rem">All generated alerts</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Classify Single Flow -->
+            <h4 class="section-title"><i class="fas fa-search"></i> Classify Single Flow</h4>
+            <div class="card mb-4">
+                <p class="text-muted-custom">Enter flow features as JSON to classify a single network flow:</p>
+                <textarea class="form-control-dark" id="flow-json" rows="5" placeholder='{"Flow Duration": 123456, "Total Fwd Packets": 10, "Total Backward Packets": 5, ...}'></textarea>
+                <button class="btn-primary-custom mt-2" onclick="classifySingleFlow()">
+                    <i class="fas fa-search"></i> Classify Flow
+                </button>
+                <div id="classify-result" class="hidden mt-3"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Reset -->
+            <div class="card text-center">
+                <h5>Reset Analysis</h5>
+                <p class="text-muted-custom">Clear all loaded data, trained models, and results to start fresh.</p>
+                <button class="btn-danger-custom" onclick="resetAnalysis()">
+                    <i class="fas fa-trash"></i> Reset All Analysis
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="/static/js/dashboard.js?v=3"></script>
+</body>
+</html>

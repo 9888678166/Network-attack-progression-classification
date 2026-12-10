@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset Explorer | NAPC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('show')"><i class="fas fa-bars"></i></button>
+    <nav class="sidebar">
+        <div class="sidebar-logo"><h4><i class="fas fa-shield-halved"></i> NAPC</h4><small>SIH26153 &bull; INT395</small></div>
+        <ul class="sidebar-nav">
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/dataset" class="active"><i class="fas fa-database"></i> Dataset Explorer</a></li>
+            <li><a href="/preprocessing"><i class="fas fa-cogs"></i> Preprocessing</a></li>
+            <li><a href="/training"><i class="fas fa-brain"></i> Model Training</a></li>
+            <li><a href="/evaluation"><i class="fas fa-chart-bar"></i> Evaluation</a></li>
+            <li><a href="/explainability"><i class="fas fa-lightbulb"></i> Explainability</a></li>
+            <li><a href="/progression"><i class="fas fa-timeline"></i> Risk &amp; Progression</a></li>
+            <li><a href="/dashboard"><i class="fas fa-shield-halved"></i> SOC Dashboard</a></li>
+            <li><a href="/results"><i class="fas fa-file-alt"></i> Results &amp; Report</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <h1 class="page-title"><i class="fas fa-database text-cyan"></i> Dataset Explorer</h1>
+        <p class="page-subtitle">Upload, explore, and configure your network traffic dataset</p>
+
+        <!-- Upload Area -->
+        <div class="card mb-4">
+            <div class="card-header-custom"><h5><i class="fas fa-cloud-upload-alt text-cyan"></i> Upload Dataset</h5></div>
+            <div class="upload-area" id="upload-area">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p><strong>Drag & drop your dataset here</strong></p>
+                <p class="upload-hint">Supports CSV and Excel (.xlsx, .xls) files &bull; Max 500MB</p>
+                <input type="file" id="file-input" accept=".csv,.xlsx,.xls" style="display:none">
+                <button class="btn-primary-custom mt-2" onclick="document.getElementById('file-input').click()">
+                    <i class="fas fa-folder-open"></i> Browse Files
+                </button>
+            </div>
+        </div>
+
+        <!-- Dataset Info (hidden initially) -->
+        <div id="dataset-results" class="hidden">
+            <!-- Info Cards -->
+            <div class="row g-3 mb-4" id="info-cards"></div>
+
+            <!-- Column Selection -->
+            <div class="card mb-4">
+                <div class="card-header-custom"><h5><i class="fas fa-columns text-cyan"></i> Column Configuration</h5></div>
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <label class="form-label-dark">Target (Label) Column *</label>
+                        <select class="form-select-dark" id="target-col"></select>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label-dark">Timestamp Column (Optional)</label>
+                        <select class="form-select-dark" id="timestamp-col"><option value="none">-- None --</option></select>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button class="btn-primary-custom w-100" onclick="setColumns()">
+                            <i class="fas fa-check"></i> Set
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Info -->
+            <div class="row g-3 mb-4" id="feature-info"></div>
+
+            <!-- Class Distribution -->
+            <div id="class-dist-section" class="hidden">
+                <div class="card mb-4">
+                    <div class="card-header-custom"><h5><i class="fas fa-chart-pie text-cyan"></i> Class Distribution</h5></div>
+                    <div id="class-dist-chart" style="height:400px"></div>
+                    <p class="mt-2 text-muted-custom" id="imbalance-ratio"></p>
+                </div>
+            </div>
+
+            <!-- Data Preview -->
+            <div class="card mb-4">
+                <div class="card-header-custom"><h5><i class="fas fa-table text-cyan"></i> Data Preview</h5></div>
+                <div id="preview-table" style="max-height:500px;overflow:auto"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="/static/js/dashboard.js?v=7"></script>
+</body>
+</html>

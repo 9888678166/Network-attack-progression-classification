@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Attack Progression Classification | SIH26153</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('show')">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <h4><i class="fas fa-shield-halved"></i> NAPC</h4>
+            <small>SIH26153 &bull; INT395</small>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="/" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/dataset"><i class="fas fa-database"></i> Dataset Explorer</a></li>
+            <li><a href="/preprocessing"><i class="fas fa-cogs"></i> Preprocessing</a></li>
+            <li><a href="/training"><i class="fas fa-brain"></i> Model Training</a></li>
+            <li><a href="/evaluation"><i class="fas fa-chart-bar"></i> Evaluation</a></li>
+            <li><a href="/explainability"><i class="fas fa-lightbulb"></i> Explainability</a></li>
+            <li><a href="/progression"><i class="fas fa-timeline"></i> Risk &amp; Progression</a></li>
+            <li><a href="/dashboard"><i class="fas fa-shield-halved"></i> SOC Dashboard</a></li>
+            <li><a href="/results"><i class="fas fa-file-alt"></i> Results &amp; Report</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <div class="text-center mb-4 animate-fade">
+            <h1 class="page-title gradient-text">Network Attack Progression Classification</h1>
+            <p class="page-subtitle">Detect Attacks and Predict Their Progression Through Supervised Machine Learning</p>
+            <div class="d-flex justify-content-center gap-2 mb-3">
+                <span class="badge-sih">SIH26153</span>
+                <span class="badge-custom badge-info">INT395: Supervised Learning</span>
+            </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="row g-3 mb-4 animate-slide">
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card cyan">
+                    <div class="stat-number" id="stat-flows">0</div>
+                    <div class="stat-label">Total Flows</div>
+                    <div class="stat-icon"><i class="fas fa-network-wired"></i></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card red">
+                    <div class="stat-number" id="stat-attacks">0</div>
+                    <div class="stat-label">Attacks Detected</div>
+                    <div class="stat-icon"><i class="fas fa-bug"></i></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card green">
+                    <div class="stat-number" id="stat-models">-</div>
+                    <div class="stat-label">Models Trained</div>
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card amber">
+                    <div class="stat-number" id="stat-best">-</div>
+                    <div class="stat-label">Best Model</div>
+                    <div class="stat-icon"><i class="fas fa-bell"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Introduction -->
+        <div class="card mb-4 animate-slide">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-bullseye text-cyan"></i> Project Objective</h5>
+            </div>
+            <p>Classify network flows as benign or specific attack types, and use evolving traffic patterns over time to flag the likely progression of an ongoing attack. This system leverages supervised machine learning algorithms to analyze flow-level network data, detect multi-stage attacks (reconnaissance → exploitation → exfiltration), and provide real-time SOC-style alerts.</p>
+            <p class="text-muted-custom">Built for Smart India Hackathon 2026 (SIH26153) under the INT395: Supervised Learning curriculum, covering data preprocessing, classification, ensemble methods, explainable AI, regression, and time series analysis.</p>
+        </div>
+
+        <!-- Navigation Cards -->
+        <h4 class="section-title"><i class="fas fa-compass"></i> Explore Modules</h4>
+        <div class="row g-3 mb-4">
+            <div class="col-lg-4 col-md-6">
+                <a href="/dataset" class="text-decoration-none">
+                    <div class="card nav-card">
+                        <i class="fas fa-database"></i>
+                        <h5>Dataset Explorer</h5>
+                        <p>Upload and explore network traffic datasets. Analyze features, class distribution, and data quality.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/preprocessing" class="text-decoration-none">
+                    <div class="card nav-card">
+                        <i class="fas fa-cogs"></i>
+                        <h5>Preprocessing & Imbalance</h5>
+                        <p>Clean, transform, and balance your data. Feature selection, PCA, and imbalance handling.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/training" class="text-decoration-none">
+                    <div class="card nav-card">
+                        <i class="fas fa-brain"></i>
+                        <h5>Model Training</h5>
+                        <p>Train baseline and ensemble classifiers with hyperparameter tuning and cross-validation.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/evaluation" class="text-decoration-none">
+                    <div class="card nav-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h5>Model Evaluation</h5>
+                        <p>Compare models with per-class F1, confusion matrix, ROC-AUC, and error analysis.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/explainability" class="text-decoration-none">
+                    <div class="card nav-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h5>Explainability</h5>
+                        <p>Understand predictions with SHAP, LIME, and feature importance analysis.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/progression" class="text-decoration-none">
+                    <div class="card nav-card">
+                        <i class="fas fa-timeline"></i>
+                        <h5>Risk & Progression</h5>
+                        <p>Risk scoring, time series forecasting, and attack progression detection.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/dashboard" class="text-decoration-none">
+                    <div class="card nav-card">
+                        <i class="fas fa-shield-halved"></i>
+                        <h5>SOC Dashboard</h5>
+                        <p>Security Operations Center view with live alert feed and severity monitoring.</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/results" class="text-decoration-none">
+                    <div class="card nav-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h5>Results & Report</h5>
+                        <p>Final analysis report with downloads for PDF, CSV, and trained models.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Start Guide -->
+        <div class="card animate-slide">
+            <div class="card-header-custom">
+                <h5><i class="fas fa-rocket text-cyan"></i> Quick Start Guide</h5>
+            </div>
+            <div class="step-item"><span class="step-number">1</span><div><strong>Upload Dataset</strong><br><span class="text-muted-custom">Go to Dataset Explorer and upload a CSV/Excel file (CIC-IDS2017, UNSW-NB15, or custom flow data)</span></div></div>
+            <div class="step-item"><span class="step-number">2</span><div><strong>Select Columns</strong><br><span class="text-muted-custom">Choose the target (label) column and optional timestamp column</span></div></div>
+            <div class="step-item"><span class="step-number">3</span><div><strong>Preprocess Data</strong><br><span class="text-muted-custom">Configure and run preprocessing, then handle class imbalance</span></div></div>
+            <div class="step-item"><span class="step-number">4</span><div><strong>Train Models</strong><br><span class="text-muted-custom">Select and train classifiers with optional hyperparameter tuning</span></div></div>
+            <div class="step-item"><span class="step-number">5</span><div><strong>Evaluate & Explain</strong><br><span class="text-muted-custom">Review metrics, confusion matrix, SHAP/LIME explanations</span></div></div>
+            <div class="step-item"><span class="step-number">6</span><div><strong>Detect Progression</strong><br><span class="text-muted-custom">Analyze risk trends, time series forecasting, and attack progression</span></div></div>
+            <div class="step-item"><span class="step-number">7</span><div><strong>Monitor & Report</strong><br><span class="text-muted-custom">View the SOC dashboard, download reports and trained models</span></div></div>
+        </div>
+
+        <!-- Dataset Instructions -->
+        <div class="card mt-4 disclaimer-card animate-slide">
+            <h6><i class="fas fa-info-circle text-amber"></i> Dataset Information</h6>
+            <p class="text-muted-custom mb-1"><strong>CIC-IDS2017:</strong> Download from <a href="https://www.unb.ca/cic/datasets/ids-2017.html" target="_blank">UNB CIC</a> or search "CIC-IDS2017" on <a href="https://www.kaggle.com" target="_blank">Kaggle</a>.</p>
+            <p class="text-muted-custom mb-1"><strong>UNSW-NB15:</strong> Download from <a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset" target="_blank">UNSW</a> or Kaggle.</p>
+            <p class="text-muted-custom mb-0"><strong>Custom Data:</strong> Upload any CSV/Excel with flow-level features and a label column. Compatible with CICFlowMeter, Zeek, or NetFlow exports.</p>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="/static/js/dashboard.js?v=3"></script>
+</body>
+</html>

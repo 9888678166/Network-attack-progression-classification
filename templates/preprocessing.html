@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preprocessing | NAPC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('show')"><i class="fas fa-bars"></i></button>
+    <nav class="sidebar">
+        <div class="sidebar-logo"><h4><i class="fas fa-shield-halved"></i> NAPC</h4><small>SIH26153 &bull; INT395</small></div>
+        <ul class="sidebar-nav">
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/dataset"><i class="fas fa-database"></i> Dataset Explorer</a></li>
+            <li><a href="/preprocessing" class="active"><i class="fas fa-cogs"></i> Preprocessing</a></li>
+            <li><a href="/training"><i class="fas fa-brain"></i> Model Training</a></li>
+            <li><a href="/evaluation"><i class="fas fa-chart-bar"></i> Evaluation</a></li>
+            <li><a href="/explainability"><i class="fas fa-lightbulb"></i> Explainability</a></li>
+            <li><a href="/progression"><i class="fas fa-timeline"></i> Risk &amp; Progression</a></li>
+            <li><a href="/dashboard"><i class="fas fa-shield-halved"></i> SOC Dashboard</a></li>
+            <li><a href="/results"><i class="fas fa-file-alt"></i> Results &amp; Report</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <h1 class="page-title"><i class="fas fa-cogs text-cyan"></i> Preprocessing & Imbalance Handling</h1>
+        <p class="page-subtitle">Clean, transform, and balance your dataset for optimal model performance</p>
+
+        <!-- Preprocessing Options -->
+        <div class="card mb-4">
+            <div class="card-header-custom"><h5><i class="fas fa-sliders-h text-cyan"></i> Preprocessing Options</h5></div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label-dark">Outlier Handling</label>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="outlier" value="clip" id="out-clip" checked><label class="form-check-label" for="out-clip">IQR Clipping</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="outlier" value="winsorize" id="out-win"><label class="form-check-label" for="out-win">Winsorize</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="outlier" value="none" id="out-none"><label class="form-check-label" for="out-none">None</label></div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label-dark">Feature Selection Method</label>
+                    <select class="form-select-dark" id="feat-sel-method">
+                        <option value="mutual_info">Mutual Information</option>
+                        <option value="tree_based">Tree-Based Importance</option>
+                        <option value="variance">Variance Threshold</option>
+                    </select>
+                    <label class="form-label-dark mt-2">Number of Features</label>
+                    <input type="number" class="form-control-dark" id="n-features" value="50" min="5" max="200">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label-dark">Correlation Threshold</label>
+                    <input type="number" class="form-control-dark" id="corr-threshold" value="0.95" min="0.5" max="1" step="0.05">
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="pca-check">
+                        <label class="form-check-label" for="pca-check">Apply PCA</label>
+                    </div>
+                    <input type="number" class="form-control-dark mt-1" id="pca-components" value="10" min="2" max="100" placeholder="PCA components">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label-dark">Test Split Ratio</label>
+                    <input type="number" class="form-control-dark" id="test-size" value="0.15" min="0.05" max="0.4" step="0.05">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label-dark">Validation Split Ratio</label>
+                    <input type="number" class="form-control-dark" id="val-size" value="0.15" min="0.05" max="0.4" step="0.05">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn-primary-custom w-100" onclick="runPreprocessing()" id="preprocess-btn">
+                        <i class="fas fa-play"></i> Run Preprocessing
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preprocessing Summary -->
+        <div id="preprocess-results" class="hidden mb-4"></div>
+
+        <div class="divider"></div>
+
+        <!-- Imbalance Handling -->
+        <h4 class="section-title"><i class="fas fa-balance-scale"></i> Class Imbalance Handling</h4>
+        <div class="card mb-4">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label-dark">Strategy</label>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="imbalance" value="none" id="imb-none" checked><label class="form-check-label" for="imb-none">No Resampling (Baseline)</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="imbalance" value="class_weight" id="imb-cw"><label class="form-check-label" for="imb-cw">Class Weights</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="imbalance" value="smote" id="imb-smote"><label class="form-check-label" for="imb-smote">SMOTE (Oversampling)</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="imbalance" value="undersample" id="imb-under"><label class="form-check-label" for="imb-under">Random Undersampling</label></div>
+                </div>
+                <div class="col-md-6 d-flex flex-column justify-content-center gap-2">
+                    <button class="btn-primary-custom" onclick="applyImbalance()"><i class="fas fa-check"></i> Apply Strategy</button>
+                    <button class="btn-outline-custom" onclick="compareImbalance()"><i class="fas fa-chart-bar"></i> Compare All Strategies</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Imbalance Results -->
+        <div id="imbalance-results" class="hidden mb-4">
+            <div class="card"><div id="imbalance-chart" style="height:400px"></div></div>
+        </div>
+
+        <!-- Imbalance Comparison -->
+        <div id="imbalance-comparison" class="hidden mb-4"></div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="/static/js/dashboard.js?v=6"></script>
+</body>
+</html>

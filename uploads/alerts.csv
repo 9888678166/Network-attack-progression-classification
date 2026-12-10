@@ -1,0 +1,101 @@
+timestamp,predicted_class,confidence,severity,flagged
+1,DDoS,1.0,Critical,True
+3,Bot,1.0,Critical,True
+4,Bot,1.0,Critical,True
+11,PortScan,1.0,Critical,True
+12,PortScan,1.0,Critical,True
+13,Bot,1.0,Critical,True
+15,DDoS,1.0,Critical,True
+16,DDoS,1.0,Critical,True
+18,Bot,1.0,Critical,True
+19,DDoS,1.0,Critical,True
+20,PortScan,1.0,Critical,True
+21,Bot,1.0,Critical,True
+23,Bot,1.0,Critical,True
+24,Web Attack,1.0,Critical,True
+25,PortScan,1.0,Critical,True
+26,Bot,1.0,Critical,True
+27,Bot,1.0,Critical,True
+28,Web Attack,1.0,Critical,True
+30,Web Attack,1.0,Critical,True
+31,Bot,1.0,Critical,True
+32,Web Attack,1.0,Critical,True
+33,Web Attack,1.0,Critical,True
+34,PortScan,1.0,Critical,True
+36,PortScan,1.0,Critical,True
+40,PortScan,1.0,Critical,True
+41,Bot,1.0,Critical,True
+45,DDoS,1.0,Critical,True
+47,Bot,1.0,Critical,True
+49,PortScan,1.0,Critical,True
+51,Bot,1.0,Critical,True
+52,PortScan,1.0,Critical,True
+56,Web Attack,1.0,Critical,True
+57,PortScan,1.0,Critical,True
+58,PortScan,1.0,Critical,True
+59,PortScan,1.0,Critical,True
+61,Web Attack,1.0,Critical,True
+64,DDoS,1.0,Critical,True
+66,Bot,1.0,Critical,True
+68,Web Attack,1.0,Critical,True
+70,Bot,1.0,Critical,True
+72,DDoS,1.0,Critical,True
+73,DDoS,1.0,Critical,True
+74,DDoS,1.0,Critical,True
+75,DDoS,1.0,Critical,True
+76,DDoS,1.0,Critical,True
+77,Web Attack,1.0,Critical,True
+78,DDoS,1.0,Critical,True
+79,DDoS,1.0,Critical,True
+80,PortScan,1.0,Critical,True
+81,Bot,1.0,Critical,True
+82,PortScan,1.0,Critical,True
+83,Web Attack,1.0,Critical,True
+87,Bot,1.0,Critical,True
+89,PortScan,1.0,Critical,True
+90,DDoS,1.0,Critical,True
+91,Bot,1.0,Critical,True
+93,Bot,1.0,Critical,True
+96,PortScan,1.0,Critical,True
+98,PortScan,1.0,Critical,True
+100,Bot,1.0,Critical,True
+104,DDoS,1.0,Critical,True
+105,Bot,1.0,Critical,True
+106,Web Attack,1.0,Critical,True
+108,PortScan,1.0,Critical,True
+112,Web Attack,1.0,Critical,True
+114,DDoS,1.0,Critical,True
+115,Web Attack,1.0,Critical,True
+117,PortScan,1.0,Critical,True
+120,DDoS,1.0,Critical,True
+121,DDoS,1.0,Critical,True
+122,Bot,1.0,Critical,True
+123,DDoS,1.0,Critical,True
+125,DDoS,1.0,Critical,True
+128,DDoS,1.0,Critical,True
+129,DDoS,1.0,Critical,True
+130,Web Attack,1.0,Critical,True
+131,Bot,1.0,Critical,True
+132,DDoS,1.0,Critical,True
+133,DDoS,1.0,Critical,True
+134,Web Attack,1.0,Critical,True
+136,DDoS,1.0,Critical,True
+139,DDoS,1.0,Critical,True
+140,PortScan,1.0,Critical,True
+145,DDoS,1.0,Critical,True
+149,Bot,1.0,Critical,True
+150,Bot,1.0,Critical,True
+152,PortScan,1.0,Critical,True
+153,DDoS,1.0,Critical,True
+154,Bot,1.0,Critical,True
+155,DDoS,1.0,Critical,True
+156,Bot,1.0,Critical,True
+159,DDoS,1.0,Critical,True
+162,Bot,1.0,Critical,True
+163,Web Attack,1.0,Critical,True
+165,Web Attack,1.0,Critical,True
+166,Web Attack,1.0,Critical,True
+167,Web Attack,1.0,Critical,True
+171,DDoS,1.0,Critical,True
+173,DDoS,1.0,Critical,True
+175,PortScan,1.0,Critical,True
